@@ -25,22 +25,8 @@ Make sure these are installed:
 
 ---
 
-## ⚙️ Setup Instructions
 
-### 1. Create the Database
-```sql
-CREATE DATABASE health_db;
-```
-
-### 2. Configure Database Credentials
-Edit `src/main/resources/application.properties`:
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/health_db?useSSL=false&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=YOUR_MYSQL_PASSWORD
-```
-
-### 3. Build & Run
+### 1. Build & Run
 ```bash
 # Navigate to project folder
 cd health-appointment
@@ -57,79 +43,7 @@ mvn spring-boot:run
 http://localhost:8080
 ```
 
----
 
-## 🔑 Default Credentials
-
-| Role | Email | Password |
-|------|-------|----------|
-| Admin | admin@health.com | admin123 |
-| Patient | Register yourself | Your choice |
-
-> The DataSeeder class auto-creates these on first run!
-
----
-
-## 📄 Pages & URLs
-
-| Page | URL | Access |
-|------|-----|--------|
-| Home | `/` | Public |
-| Register | `/register` | Public |
-| Login | `/login` | Public |
-| Patient Dashboard | `/dashboard` | Logged-in patients |
-| Find Doctors | `/doctors` | Logged-in patients |
-| Book Appointment | `/book/{doctorId}` | Logged-in patients |
-| My Appointments | `/my-appointments` | Logged-in patients |
-| Admin Dashboard | `/admin` | Admin only |
-| Admin - Appointments | `/admin/appointments` | Admin only |
-| Admin - Doctors | `/admin/doctors` | Admin only |
-| Admin - Patients | `/admin/patients` | Admin only |
-
----
-
-## 🗂️ Project Structure
-
-```
-src/main/java/com/health/
-├── HealthApplication.java       ← Entry point
-├── config/
-│   ├── SecurityConfig.java      ← Spring Security setup
-│   └── DataSeeder.java          ← Auto-creates admin + sample doctors
-├── model/
-│   ├── Patient.java             ← Patient entity
-│   ├── Doctor.java              ← Doctor entity
-│   └── Appointment.java         ← Appointment entity
-├── repository/
-│   ├── PatientRepository.java
-│   ├── DoctorRepository.java
-│   └── AppointmentRepository.java
-├── service/
-│   ├── PatientService.java
-│   ├── DoctorService.java
-│   ├── AppointmentService.java
-│   └── CustomUserDetailsService.java
-└── controller/
-    ├── HomeController.java       ← Public pages (home, login, register)
-    ├── PatientController.java    ← Patient features
-    └── AdminController.java      ← Admin features
-
-src/main/resources/
-├── templates/
-│   ├── index.html               ← Landing page
-│   ├── auth/login.html
-│   ├── auth/register.html
-│   ├── patient/dashboard.html
-│   ├── patient/doctors.html
-│   ├── patient/book.html
-│   ├── patient/my-appointments.html
-│   ├── admin/dashboard.html
-│   ├── admin/appointments.html
-│   ├── admin/doctors.html
-│   └── admin/patients.html
-├── static/css/style.css
-└── application.properties
-```
 
 ---
 
@@ -154,22 +68,4 @@ src/main/resources/
 
 ---
 
-## 🎯 Resume Description
 
-> *"Developed a full-stack Community Health Appointment System using Java Spring Boot, MySQL, and Thymeleaf. Implemented role-based authentication with Spring Security and BCrypt encryption. Features include patient registration, doctor browsing with search, appointment booking, admin dashboard for managing doctors/appointments, and real-time status tracking. Followed MVC architecture with layered design (Controller → Service → Repository)."*
-
----
-
-## 🔮 Future Improvements (to stand out more!)
-
-- [ ] Email notifications on appointment confirmation
-- [ ] SMS reminders using Twilio API
-- [ ] Doctor availability time-slot management
-- [ ] PDF appointment receipt download
-- [ ] Patient medical history tracking
-- [ ] REST API endpoints (for mobile app integration)
-- [ ] Deploy on AWS / Heroku
-
----
-
-Made with ❤️ for community healthcare access.
