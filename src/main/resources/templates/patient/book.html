@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment — HealthConnect</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body style="background:var(--bg);min-height:100vh;">
+
+<nav class="navbar">
+    <a href="/" class="navbar-brand">🏥 Health<span>Connect</span></a>
+    <div class="nav-links">
+        <a th:href="@{/doctors}">← Back to Doctors</a>
+        <a th:href="@{/logout}" class="btn-nav">Logout</a>
+    </div>
+</nav>
+
+<div class="container" style="max-width:700px;padding-top:2rem;">
+    <div class="page-header">
+        <h1>📅 Book Appointment</h1>
+        <p>Fill in the details to schedule your visit</p>
+    </div>
+
+    <!-- Doctor Summary Card -->
+    <div class="card mb-3">
+        <div class="card-body" style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+            <div class="doctor-avatar" style="margin-bottom:0;flex-shrink:0;">🩺</div>
+            <div>
+                <div class="doctor-name" th:text="${doctor.name}">Dr. Name</div>
+                <div class="specialization-badge" th:text="${doctor.specialization}">Specialization</div>
+                <div class="doctor-info" style="margin-top:.4rem;">📍 <span th:text="${doctor.clinicAddress}">Address</span></div>
+                <div class="doctor-info">📅 Available: <span th:text="${doctor.availableDays}">Days</span></div>
+                <div class="doctor-info">🕐 <span th:text="${doctor.availableTime}">Time</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="card">
+        <div class="card-header">📋 Appointment Details</div>
+        <div class="card-body">
+            <form th:action="@{'/book/' + ${doctor.id}}" method="post">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Appointment Date *</label>
+                        <input type="date"
+                               name="date"
+                               class="form-control"
+                               th:min="${today}"
+                               required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Preferred Time *</label>
+                        <input type="time"
+                               name="time"
+                               class="form-control"
+                               required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Reason for Visit (optional)</label>
+                    <textarea name="reason"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Describe your symptoms or reason for the visit..."></textarea>
+                </div>
+
+                <div class="alert alert-info" style="margin-bottom:1rem;">
+                    ℹ️ Your appointment will be <strong>pending</strong> until confirmed by the clinic. Please arrive 10 minutes early.
+                </div>
+
+                <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">
+                        ✅ Confirm Booking
+                    </button>
+                    <a th:href="@{/doctors}" class="btn btn-outline" style="flex:1;text-align:center;">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div style="height:3rem;"></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard — HealthConnect</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="navbar-brand">🏥 Health<span>Connect</span></a>
+    <div class="nav-links">
+        <span style="background:var(--primary-light);color:var(--primary);padding:.3rem .8rem;border-radius:20px;font-size:.8rem;font-weight:700;">ADMIN</span>
+        <a th:href="@{/logout}" class="btn-nav">Logout</a>
+    </div>
+</nav>
+
+<div class="layout-with-sidebar">
+    <aside class="sidebar">
+        <p style="font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem;padding:0 1rem;">Admin Panel</p>
+        <a th:href="@{/admin}" class="sidebar-link active">📊 Dashboard</a>
+        <a th:href="@{/admin/appointments}" class="sidebar-link">📅 All Appointments</a>
+        <a th:href="@{/admin/doctors}" class="sidebar-link">🩺 Manage Doctors</a>
+        <a th:href="@{/admin/patients}" class="sidebar-link">👥 Patients</a>
+        <hr class="divider">
+        <a th:href="@{/logout}" class="sidebar-link" style="color:var(--danger);">🚪 Logout</a>
+    </aside>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>📊 Admin Dashboard</h1>
+            <p>Overview of the entire HealthConnect platform</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid-4 mb-3" style="margin-bottom:1.5rem;">
+            <div class="stat-card">
+                <div class="stat-number" th:text="${totalAppointments}">0</div>
+                <div class="stat-label">Total Appointments</div>
+            </div>
+            <div class="stat-card" style="border-left-color:var(--warning);">
+                <div class="stat-number" style="color:var(--warning);" th:text="${pendingCount}">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card" style="border-left-color:#3b82f6;">
+                <div class="stat-number" style="color:#3b82f6;" th:text="${confirmedCount}">0</div>
+                <div class="stat-label">Confirmed</div>
+            </div>
+            <div class="stat-card" style="border-left-color:#8b5cf6;">
+                <div class="stat-number" style="color:#8b5cf6;" th:text="${totalPatients}">0</div>
+                <div class="stat-label">Total Patients</div>
+            </div>
+        </div>
+
+        <!-- Recent Appointments -->
+        <div class="card">
+            <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+                <span>📅 Recent Appointments</span>
+                <a th:href="@{/admin/appointments}" style="font-size:.85rem;color:var(--primary);text-decoration:none;font-weight:600;">View All →</a>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="appt : ${recentAppointments}" th:if="${apptStat.index < 10}" th:with="apptStat=${apptStat}">
+                            <td th:text="${appt.patient.name}">Patient</td>
+                            <td th:text="${appt.doctor.name}">Doctor</td>
+                            <td th:text="${appt.appointmentDate}">Date</td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${appt.status.name() == 'PENDING'} ? 'badge-pending' :
+                                                      (${appt.status.name() == 'CONFIRMED'} ? 'badge-confirmed' :
+                                                      (${appt.status.name() == 'CANCELLED'} ? 'badge-cancelled' : 'badge-completed'))"
+                                      th:text="${appt.status}">Status</span>
+                            </td>
+                            <td style="display:flex;gap:.4rem;flex-wrap:wrap;">
+                                <form th:if="${appt.status.name() == 'PENDING'}"
+                                      th:action="@{'/admin/appointments/' + ${appt.id} + '/confirm'}" method="post">
+                                    <button type="submit" class="btn btn-success btn-sm">✅ Confirm</button>
+                                </form>
+                                <form th:if="${appt.status.name() == 'CONFIRMED'}"
+                                      th:action="@{'/admin/appointments/' + ${appt.id} + '/complete'}" method="post">
+                                    <button type="submit" class="btn btn-primary btn-sm">✔ Done</button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

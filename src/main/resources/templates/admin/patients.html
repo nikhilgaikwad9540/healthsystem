@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Patients — Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="navbar-brand">🏥 Health<span>Connect</span></a>
+    <div class="nav-links">
+        <span style="background:var(--primary-light);color:var(--primary);padding:.3rem .8rem;border-radius:20px;font-size:.8rem;font-weight:700;">ADMIN</span>
+        <a th:href="@{/logout}" class="btn-nav">Logout</a>
+    </div>
+</nav>
+
+<div class="layout-with-sidebar">
+    <aside class="sidebar">
+        <p style="font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem;padding:0 1rem;">Admin Panel</p>
+        <a th:href="@{/admin}" class="sidebar-link">📊 Dashboard</a>
+        <a th:href="@{/admin/appointments}" class="sidebar-link">📅 All Appointments</a>
+        <a th:href="@{/admin/doctors}" class="sidebar-link">🩺 Manage Doctors</a>
+        <a th:href="@{/admin/patients}" class="sidebar-link active">👥 Patients</a>
+        <hr class="divider">
+        <a th:href="@{/logout}" class="sidebar-link" style="color:var(--danger);">🚪 Logout</a>
+    </aside>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>👥 Registered Patients</h1>
+            <p>All patients registered on HealthConnect</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Total Patients: <span th:text="${patients.size()}">0</span></div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Role</th>
+                            <th>Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p, iter : ${patients}">
+                            <td style="color:var(--text-muted);" th:text="${iter.count}">1</td>
+                            <td style="font-weight:600;" th:text="${p.name}">Name</td>
+                            <td th:text="${p.email}">Email</td>
+                            <td th:text="${p.phone ?: '—'}">Phone</td>
+                            <td style="font-size:.85rem;" th:text="${p.address ?: '—'}">Address</td>
+                            <td>
+                                <span class="badge" th:classappend="${p.role == 'ADMIN'} ? 'badge-confirmed' : 'badge-pending'"
+                                      th:text="${p.role}">PATIENT</span>
+                            </td>
+                            <td style="font-size:.85rem;color:var(--text-muted);" th:text="${p.createdAt != null ? p.createdAt.toLocalDate() : '—'}">Date</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

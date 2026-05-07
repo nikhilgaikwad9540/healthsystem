@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard — HealthConnect</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="navbar-brand">🏥 Health<span>Connect</span></a>
+    <div class="nav-links">
+        <a th:href="@{/doctors}">Find Doctors</a>
+        <a th:href="@{/my-appointments}">My Appointments</a>
+        <a th:href="@{/logout}" class="btn-nav">Logout</a>
+    </div>
+</nav>
+
+<div class="layout-with-sidebar">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <p style="font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem;padding:0 1rem;">Menu</p>
+        <a th:href="@{/dashboard}" class="sidebar-link active">🏠 Dashboard</a>
+        <a th:href="@{/doctors}" class="sidebar-link">🩺 Find Doctors</a>
+        <a th:href="@{/my-appointments}" class="sidebar-link">📅 My Appointments</a>
+        <hr class="divider">
+        <a th:href="@{/logout}" class="sidebar-link" style="color:var(--danger);">🚪 Logout</a>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Welcome back, <span th:text="${patient.name}" style="color:var(--primary);">Patient</span> 👋</h1>
+            <p>Manage your appointments and find doctors near you</p>
+        </div>
+
+        <!-- Flash Messages -->
+        <div th:if="${success}" class="alert alert-success">✅ <span th:text="${success}"></span></div>
+        <div th:if="${error}" class="alert alert-danger">❌ <span th:text="${error}"></span></div>
+
+        <!-- Stats -->
+        <div class="grid-3 mb-3">
+            <div class="stat-card">
+                <div class="stat-number" th:text="${totalAppointments}">0</div>
+                <div class="stat-label">Total Appointments</div>
+            </div>
+            <div class="stat-card" style="border-left-color:var(--warning);">
+                <div class="stat-number" style="color:var(--warning);" th:text="${pendingCount}">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card" style="border-left-color:#3b82f6;">
+                <div class="stat-number" style="color:#3b82f6;" th:text="${confirmedCount}">0</div>
+                <div class="stat-label">Confirmed</div>
+            </div>
+        </div>
+
+        <!-- Quick Action -->
+        <div class="card mb-3">
+            <div class="card-body" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+                <div>
+                    <h3 style="font-family:'Fraunces',serif;margin-bottom:.25rem;">Need to see a doctor?</h3>
+                    <p style="color:var(--text-muted);font-size:.9rem;">Browse our network of verified community doctors</p>
+                </div>
+                <a th:href="@{/doctors}" class="btn btn-primary">Find a Doctor →</a>
+            </div>
+        </div>
+
+        <!-- Recent Appointments -->
+        <div class="card">
+            <div class="card-header">📅 Recent Appointments</div>
+            <div class="card-body" style="padding:0;">
+                <div th:if="${appointments.empty}" style="padding:2rem;text-align:center;color:var(--text-muted);">
+                    <div style="font-size:3rem;margin-bottom:1rem;">🗓️</div>
+                    <p>You haven't booked any appointments yet.</p>
+                    <a th:href="@{/doctors}" class="btn btn-primary mt-2">Book Your First Appointment</a>
+                </div>
+                <div th:if="${!appointments.empty}" class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Doctor</th>
+                                <th>Specialization</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="appt : ${appointments}">
+                                <td style="font-weight:600;" th:text="${appt.doctor.name}">Dr. Name</td>
+                                <td th:text="${appt.doctor.specialization}">Specialization</td>
+                                <td th:text="${appt.appointmentDate}">Date</td>
+                                <td th:text="${appt.appointmentTime}">Time</td>
+                                <td>
+                                    <span class="badge"
+                                          th:classappend="${appt.status.name() == 'PENDING'} ? 'badge-pending' :
+                                                          (${appt.status.name() == 'CONFIRMED'} ? 'badge-confirmed' :
+                                                          (${appt.status.name() == 'CANCELLED'} ? 'badge-cancelled' : 'badge-completed'))"
+                                          th:text="${appt.status}">PENDING</span>
+                                </td>
+                                <td>
+                                    <form th:if="${appt.status.name() == 'PENDING' or appt.status.name() == 'CONFIRMED'}"
+                                          th:action="@{'/appointments/' + ${appt.id} + '/cancel'}"
+                                          method="post"
+                                          onsubmit="return confirm('Cancel this appointment?')">
+                                        <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                                    </form>
+                                    <span th:if="${appt.status.name() == 'CANCELLED' or appt.status.name() == 'COMPLETED'}"
+                                          style="color:var(--text-muted);font-size:.85rem;">—</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

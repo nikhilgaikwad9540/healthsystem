@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Find Doctors — HealthConnect</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="navbar-brand">🏥 Health<span>Connect</span></a>
+    <div class="nav-links">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/my-appointments}">My Appointments</a>
+        <a th:href="@{/logout}" class="btn-nav">Logout</a>
+    </div>
+</nav>
+
+<div class="container" style="padding-top:2rem;">
+    <div class="page-header">
+        <h1>🩺 Find a Doctor</h1>
+        <p>Browse our network of verified community healthcare professionals</p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="card mb-3">
+        <div class="card-body">
+            <form th:action="@{/doctors}" method="get" style="display:flex;gap:1rem;flex-wrap:wrap;">
+                <input type="text"
+                       name="search"
+                       th:value="${search}"
+                       class="form-control"
+                       placeholder="Search by specialization (e.g. Cardiologist, Pediatrician...)"
+                       style="flex:1;min-width:200px;">
+                <button type="submit" class="btn btn-primary">Search</button>
+                <a th:href="@{/doctors}" class="btn btn-outline">Clear</a>
+            </form>
+        </div>
+    </div>
+
+    <!-- No results -->
+    <div th:if="${doctors.empty}" style="text-align:center;padding:3rem;color:var(--text-muted);">
+        <div style="font-size:3rem;margin-bottom:1rem;">😔</div>
+        <p>No doctors found. Try a different search term.</p>
+        <a th:href="@{/doctors}" class="btn btn-outline mt-2">View All Doctors</a>
+    </div>
+
+    <!-- Doctor Grid -->
+    <div class="grid-doctors">
+        <div class="doctor-card" th:each="doctor : ${doctors}">
+            <div class="doctor-avatar">🩺</div>
+            <div class="doctor-name" th:text="${doctor.name}">Dr. Name</div>
+            <div class="specialization-badge" th:text="${doctor.specialization}">Specialization</div>
+
+            <div class="doctor-info">📍 <span th:text="${doctor.clinicAddress}">Address</span></div>
+            <div class="doctor-info">📅 <span th:text="${doctor.availableDays}">Days</span></div>
+            <div class="doctor-info">🕐 <span th:text="${doctor.availableTime}">Time</span></div>
+            <div class="doctor-info" th:if="${doctor.phone}">📞 <span th:text="${doctor.phone}">Phone</span></div>
+
+            <p th:if="${doctor.bio}" style="font-size:.85rem;color:var(--text-muted);margin:0.75rem 0;" th:text="${doctor.bio}"></p>
+
+            <a th:href="@{'/book/' + ${doctor.id}}" class="btn btn-primary w-full" style="margin-top:1rem;">
+                Book Appointment
+            </a>
+        </div>
+    </div>
+
+    <div style="height:3rem;"></div>
+</div>
+
+</body>
+</html>

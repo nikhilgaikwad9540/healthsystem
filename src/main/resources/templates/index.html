@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthConnect — Community Health Appointment System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a href="/" class="navbar-brand">🏥 Health<span>Connect</span></a>
+    <div class="nav-links">
+        <a th:href="@{/doctors}">Find Doctors</a>
+        <div sec:authorize="isAnonymous()">
+            <a th:href="@{/login}">Login</a>
+            <a th:href="@{/register}" class="btn-nav">Register Free</a>
+        </div>
+        <div sec:authorize="isAuthenticated()">
+            <a th:href="@{/dashboard}">My Dashboard</a>
+            <a th:href="@{/logout}" class="btn-nav">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <h1>Free Healthcare,<br>For Everyone 🌱</h1>
+    <p>Connect with community doctors, book appointments at local clinics, and take control of your health — completely free.</p>
+    <div class="hero-btns">
+        <a th:href="@{/register}" class="btn btn-white">Get Started Free</a>
+        <a th:href="@{/doctors}" class="btn btn-outline" style="border-color:rgba(255,255,255,0.6);color:white;">Find a Doctor</a>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+    <div class="section-heading">
+        <h2>Why HealthConnect?</h2>
+        <p>We believe good healthcare should be accessible to everyone in our community.</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-item">
+            <div class="feature-icon">🩺</div>
+            <h3>Verified Doctors</h3>
+            <p>All doctors in our network are verified medical professionals from your local area.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">📅</div>
+            <h3>Easy Booking</h3>
+            <p>Book appointments in seconds. Choose your doctor, date, and time — no phone calls needed.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🔔</div>
+            <h3>Status Updates</h3>
+            <p>Get real-time updates on your appointment status — pending, confirmed, or completed.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">💰</div>
+            <h3>Completely Free</h3>
+            <p>Our platform is 100% free for patients. Quality healthcare shouldn't have a price tag.</p>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section style="padding:3rem 2rem; background: var(--bg);">
+    <div class="container">
+        <div class="section-heading">
+            <h2>How It Works</h2>
+            <p>Three simple steps to your appointment</p>
+        </div>
+        <div class="grid-3">
+            <div class="card" style="text-align:center;">
+                <div class="card-body">
+                    <div style="font-size:2rem;margin-bottom:1rem;">1️⃣</div>
+                    <h3 style="font-family:'Fraunces',serif;margin-bottom:.5rem;">Register</h3>
+                    <p style="color:var(--text-muted);font-size:.9rem;">Create your free account in under 2 minutes.</p>
+                </div>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div class="card-body">
+                    <div style="font-size:2rem;margin-bottom:1rem;">2️⃣</div>
+                    <h3 style="font-family:'Fraunces',serif;margin-bottom:.5rem;">Find a Doctor</h3>
+                    <p style="color:var(--text-muted);font-size:.9rem;">Browse doctors by specialization and location.</p>
+                </div>
+            </div>
+            <div class="card" style="text-align:center;">
+                <div class="card-body">
+                    <div style="font-size:2rem;margin-bottom:1rem;">3️⃣</div>
+                    <h3 style="font-family:'Fraunces',serif;margin-bottom:.5rem;">Book & Visit</h3>
+                    <p style="color:var(--text-muted);font-size:.9rem;">Book your slot and visit the clinic at your time.</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-3">
+            <a th:href="@{/register}" class="btn btn-primary" style="padding:0.9rem 2.5rem;font-size:1rem;">Start Now — It's Free</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>Made with ❤️ for the community &nbsp;|&nbsp; <a href="#">HealthConnect</a> &copy; 2024</p>
+</footer>
+
+</body>
+</html>

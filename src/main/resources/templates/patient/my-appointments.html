@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Appointments — HealthConnect</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="navbar-brand">🏥 Health<span>Connect</span></a>
+    <div class="nav-links">
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/doctors}">Find Doctors</a>
+        <a th:href="@{/logout}" class="btn-nav">Logout</a>
+    </div>
+</nav>
+
+<div class="container" style="padding-top:2rem;">
+    <div class="page-header d-flex justify-between align-center" style="flex-wrap:wrap;gap:1rem;">
+        <div>
+            <h1>📅 My Appointments</h1>
+            <p>All your past and upcoming appointments</p>
+        </div>
+        <a th:href="@{/doctors}" class="btn btn-primary">+ Book New</a>
+    </div>
+
+    <!-- Flash Messages -->
+    <div th:if="${success}" class="alert alert-success">✅ <span th:text="${success}"></span></div>
+
+    <div th:if="${appointments.empty}" class="card" style="text-align:center;">
+        <div class="card-body" style="padding:3rem;">
+            <div style="font-size:3rem;margin-bottom:1rem;">🗓️</div>
+            <h3 style="font-family:'Fraunces',serif;margin-bottom:.5rem;">No Appointments Yet</h3>
+            <p style="color:var(--text-muted);margin-bottom:1.5rem;">You haven't booked any appointments. Find a doctor and schedule your first visit.</p>
+            <a th:href="@{/doctors}" class="btn btn-primary">Find a Doctor</a>
+        </div>
+    </div>
+
+    <div th:if="${!appointments.empty}" class="card">
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Clinic</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="appt, iter : ${appointments}">
+                        <td style="color:var(--text-muted);" th:text="${iter.count}">1</td>
+                        <td style="font-weight:600;" th:text="${appt.doctor.name}">Dr. Name</td>
+                        <td th:text="${appt.doctor.specialization}">Specialization</td>
+                        <td style="font-size:.85rem;" th:text="${appt.doctor.clinicAddress}">Address</td>
+                        <td th:text="${appt.appointmentDate}">Date</td>
+                        <td th:text="${appt.appointmentTime}">Time</td>
+                        <td style="font-size:.85rem;color:var(--text-muted);" th:text="${appt.reason ?: '—'}">Reason</td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${appt.status.name() == 'PENDING'} ? 'badge-pending' :
+                                                  (${appt.status.name() == 'CONFIRMED'} ? 'badge-confirmed' :
+                                                  (${appt.status.name() == 'CANCELLED'} ? 'badge-cancelled' : 'badge-completed'))"
+                                  th:text="${appt.status}">PENDING</span>
+                        </td>
+                        <td>
+                            <form th:if="${appt.status.name() == 'PENDING' or appt.status.name() == 'CONFIRMED'}"
+                                  th:action="@{'/appointments/' + ${appt.id} + '/cancel'}"
+                                  method="post"
+                                  onsubmit="return confirm('Are you sure you want to cancel this appointment?')">
+                                <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+                            </form>
+                            <span th:if="${appt.status.name() == 'CANCELLED' or appt.status.name() == 'COMPLETED'}"
+                                  style="color:var(--text-muted);font-size:.85rem;">—</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div style="height:3rem;"></div>
+</div>
+
+</body>
+</html>

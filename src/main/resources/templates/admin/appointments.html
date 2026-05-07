@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Appointments — Admin</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="navbar-brand">🏥 Health<span>Connect</span></a>
+    <div class="nav-links">
+        <span style="background:var(--primary-light);color:var(--primary);padding:.3rem .8rem;border-radius:20px;font-size:.8rem;font-weight:700;">ADMIN</span>
+        <a th:href="@{/logout}" class="btn-nav">Logout</a>
+    </div>
+</nav>
+
+<div class="layout-with-sidebar">
+    <aside class="sidebar">
+        <p style="font-size:.75rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem;padding:0 1rem;">Admin Panel</p>
+        <a th:href="@{/admin}" class="sidebar-link">📊 Dashboard</a>
+        <a th:href="@{/admin/appointments}" class="sidebar-link active">📅 All Appointments</a>
+        <a th:href="@{/admin/doctors}" class="sidebar-link">🩺 Manage Doctors</a>
+        <a th:href="@{/admin/patients}" class="sidebar-link">👥 Patients</a>
+        <hr class="divider">
+        <a th:href="@{/logout}" class="sidebar-link" style="color:var(--danger);">🚪 Logout</a>
+    </aside>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>📅 All Appointments</h1>
+            <p>Manage and update all appointment statuses</p>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success">✅ <span th:text="${success}"></span></div>
+
+        <div class="card">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Specialization</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="appt : ${appointments}">
+                            <td style="color:var(--text-muted);" th:text="${appt.id}">#</td>
+                            <td style="font-weight:600;" th:text="${appt.patient.name}">Patient</td>
+                            <td th:text="${appt.doctor.name}">Doctor</td>
+                            <td th:text="${appt.doctor.specialization}">Spec</td>
+                            <td th:text="${appt.appointmentDate}">Date</td>
+                            <td th:text="${appt.appointmentTime}">Time</td>
+                            <td style="font-size:.82rem;color:var(--text-muted);" th:text="${appt.reason ?: '—'}">—</td>
+                            <td>
+                                <span class="badge"
+                                      th:classappend="${appt.status.name() == 'PENDING'} ? 'badge-pending' :
+                                                      (${appt.status.name() == 'CONFIRMED'} ? 'badge-confirmed' :
+                                                      (${appt.status.name() == 'CANCELLED'} ? 'badge-cancelled' : 'badge-completed'))"
+                                      th:text="${appt.status}">Status</span>
+                            </td>
+                            <td>
+                                <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
+                                    <form th:if="${appt.status.name() == 'PENDING'}"
+                                          th:action="@{'/admin/appointments/' + ${appt.id} + '/confirm'}" method="post">
+                                        <button type="submit" class="btn btn-success btn-sm">✅ Confirm</button>
+                                    </form>
+                                    <form th:if="${appt.status.name() == 'CONFIRMED'}"
+                                          th:action="@{'/admin/appointments/' + ${appt.id} + '/complete'}" method="post">
+                                        <button type="submit" class="btn btn-primary btn-sm">✔ Complete</button>
+                                    </form>
+                                    <form th:if="${appt.status.name() == 'PENDING' or appt.status.name() == 'CONFIRMED'}"
+                                          th:action="@{'/admin/appointments/' + ${appt.id} + '/cancel'}" method="post"
+                                          onsubmit="return confirm('Cancel this appointment?')">
+                                        <button type="submit" class="btn btn-danger btn-sm">✖ Cancel</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
